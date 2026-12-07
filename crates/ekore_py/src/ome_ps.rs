@@ -1,7 +1,6 @@
 //! The polarized, space-like |OME|.
 #![allow(non_snake_case)]
 
-use ekore::constants::MAX_ORDER_QCD;
 use ekore::operator_matrix_elements::polarized::spacelike;
 use numpy::{Complex64, PyArray1, PyArray3, PyArrayMethods};
 use pyo3::exceptions::PyValueError;
@@ -35,7 +34,7 @@ pub fn A_singlet<'py>(
         cache,
         nf,
         L,
-        matching_order_qcd > MAX_ORDER_QCD - 2,
+        matching_order_qcd > 2,
         spacelike::A_singlet,
         3
     )
@@ -66,7 +65,7 @@ pub fn A_non_singlet<'py>(
         cache,
         nf,
         L,
-        matching_order_qcd > MAX_ORDER_QCD - 2,
+        matching_order_qcd > 2,
         spacelike::A_non_singlet,
         2
     )

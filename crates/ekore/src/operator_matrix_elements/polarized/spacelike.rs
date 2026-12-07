@@ -31,7 +31,7 @@ pub fn A_singlet(
     L: f64,
 ) -> [[[Complex<f64>; 3]; 3]; MAX_ORDER_QCD - 2] {
     assert!(
-        matching_order_qcd <= MAX_ORDER_QCD - 2,
+        matching_order_qcd <= 2,
         "polarized matching is implemented through two loops"
     );
     let mut tower = [[[Complex::zero(); 3]; 3]; MAX_ORDER_QCD - 2];
@@ -60,7 +60,7 @@ pub fn A_non_singlet(
     L: f64,
 ) -> [[[Complex<f64>; 2]; 2]; MAX_ORDER_QCD - 2] {
     assert!(
-        matching_order_qcd <= MAX_ORDER_QCD - 2,
+        matching_order_qcd <= 2,
         "polarized matching is implemented through two loops"
     );
     let mut tower = [[[Complex::zero(); 2]; 2]; MAX_ORDER_QCD - 2];

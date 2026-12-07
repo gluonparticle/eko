@@ -56,8 +56,9 @@ fn A_hg(c: &mut Cache, L: f64) -> Complex<f64> {
     let S3 = c.get(K::S3);
     // The polarized singlet continues from odd moments.
     let Sm21 = c.get(K::Sm21o);
-    let half_diff2 = c.get(K::S2h) - c.get(K::S2mh);
-    let half_diff3 = c.get(K::S3h) - c.get(K::S3mh);
+    // S_w(N/2) - S_w((N-1)/2) = 2^(w-1) (S_-w^even - S_-w^odd).
+    let half_diff2 = 2. * (c.get(K::Sm2e) - c.get(K::Sm2o));
+    let half_diff3 = 4. * (c.get(K::Sm3e) - c.get(K::Sm3o));
 
     let cf_term = 6.
         * (4. + 8. * n + 3. * n2 - 2. * n3 - 25. * n4
