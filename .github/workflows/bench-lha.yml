@@ -13,6 +13,10 @@ on:
       - review_requested
   workflow_dispatch:
     inputs:
+      candidate:
+        description: Commit to test with the independent numerical suite
+        type: string
+        default: 904116ebd06643ed0194ece39e8342d89bb1a101
       extended:
         description: Run the independent numerical suite for PR 598
         type: boolean
@@ -70,7 +74,7 @@ jobs:
       - name: Check out the exact integrated PR candidate
         uses: actions/checkout@v7
         with:
-          ref: 904116ebd06643ed0194ece39e8342d89bb1a101
+          ref: ${{ inputs.candidate }}
           path: candidate
           fetch-depth: 0
           persist-credentials: false
@@ -94,6 +98,12 @@ jobs:
         run: poetry run python -m pytest -q -c crates/ekore_py/pyproject.toml "$GITHUB_WORKSPACE/harness/.github/qa-pr598/test_legacy_parity.py"
       - name: Check 130 complex moments, five high-precision limits and four independent Mellin integrals
         run: poetry run python "$GITHUB_WORKSPACE/harness/.github/qa-pr598/hosted_extra.py"
+      - name: Install GSL for the optimized Rust tests (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libgsl0-dev
+      - name: Install GSL for the optimized Rust tests (macOS)
+        if: runner.os == 'macOS'
+        run: brew install gsl
       - name: Check Rust lints, core documentation, and optimized core tests
         run: |
           cargo clippy --workspace --all-targets -- -D warnings
