@@ -18,18 +18,12 @@ jobs:
     name: LHA paper Benchmarks
     runs-on: ubuntu-latest
 
-    strategy:
-      matrix:
-        python-version: [ "${{ vars.PYTHON_VERSION_WORKFLOWS || '3.14' }}" ]
-      fail-fast: false
-
     steps:
       - uses: actions/checkout@v7
-      - name: Set up Python ${{ matrix.python-version }} 🐍
-        id: setup-python
+      - name: Install Python
         uses: actions/setup-python@v7
         with:
-          python-version: ${{ matrix.python-version }}
+          python-version: ${{ vars.PYTHON_VERSION_WORKFLOWS || '3.14' }}
       - name: Install and configure Poetry
         uses: snok/install-poetry@v1
         with:
