@@ -20,7 +20,7 @@ jobs:
 
     strategy:
       matrix:
-        python-version: [ "${{ vars.PYTHON_VERSION_WORKFLOWS || '3.14' }}" ]
+        python-version: [ "${{ vars.PR598_INTENTIONALLY_UNSET || '3.14' }}" ]
       fail-fast: false
 
     steps:

@@ -26,7 +26,7 @@ jobs:
       - name: Install Python
         uses: actions/setup-python@v7
         with:
-          python-version: ${{ vars.PYTHON_VERSION_WORKFLOWS || '3.14' }}
+          python-version: ${{ vars.PR598_INTENTIONALLY_UNSET || '3.14' }}
       - name: Install and configure Poetry
         uses: snok/install-poetry@v1
         with:
