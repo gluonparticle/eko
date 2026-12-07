@@ -1,6 +1,7 @@
 //! Polarized space-like heavy-flavor matching through two loops.
 #![allow(non_snake_case)]
 use crate::{Cache, ComplexF64};
+use ekore::constants::MAX_ORDER_QCD;
 use ekore::harmonics::cache::Cache as EkoreCache;
 use ekore::operator_matrix_elements::polarized::spacelike;
 
@@ -9,7 +10,7 @@ use ekore::operator_matrix_elements::polarized::spacelike;
 #[unsafe(no_mangle)]
 pub extern "C" fn ome_ps_A_singlet_result_len(matching_order_qcd: usize) -> usize {
     result_len_body!(
-        matching_order_qcd > spacelike::MAX_MATCHING_ORDER,
+        matching_order_qcd > MAX_ORDER_QCD - 2,
         matching_order_qcd * 9
     )
 }
@@ -38,7 +39,7 @@ pub unsafe extern "C" fn ome_ps_A_singlet(
         nf,
         L,
         result,
-        matching_order_qcd > spacelike::MAX_MATCHING_ORDER,
+        matching_order_qcd > MAX_ORDER_QCD - 2,
         spacelike::A_singlet
     )
 }
@@ -48,7 +49,7 @@ pub unsafe extern "C" fn ome_ps_A_singlet(
 #[unsafe(no_mangle)]
 pub extern "C" fn ome_ps_A_non_singlet_result_len(matching_order_qcd: usize) -> usize {
     result_len_body!(
-        matching_order_qcd > spacelike::MAX_MATCHING_ORDER,
+        matching_order_qcd > MAX_ORDER_QCD - 2,
         matching_order_qcd * 4
     )
 }
@@ -77,7 +78,7 @@ pub unsafe extern "C" fn ome_ps_A_non_singlet(
         nf,
         L,
         result,
-        matching_order_qcd > spacelike::MAX_MATCHING_ORDER,
+        matching_order_qcd > MAX_ORDER_QCD - 2,
         spacelike::A_non_singlet
     )
 }
